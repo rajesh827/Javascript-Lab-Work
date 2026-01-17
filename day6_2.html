@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button onclick="openLogWindow()">Sign in</button>
+    <script>
+      function openLogWindow() {
+        const newWindow = window.open(
+          "",
+          "Login window",
+          "width = 500 , height = 500"
+        );
+        newWindow.document.write("<h1>Login page</h1>");
+      }
+    </script>
+  </body>
+</html>

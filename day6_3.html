@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <iframe src="about:blank"></iframe>
+    <button onclick="loadFrame()">Load iframe</button>
+    <script>
+      function loadFrame() {
+        const iframe = document.querySelector("iframe");
+        iframe.src = "data:text/html,<h1>Injected from JS</h1>";
+      }
+    </script>
+  </body>
+</html>

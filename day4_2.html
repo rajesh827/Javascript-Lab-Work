@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .hide {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="">Hello</h1>
+
+    <button onclick="show()">Show</button>
+    <button onclick="hide()">Hide</button>
+    <button onclick="toggle()">Toggle</button>
+
+    <script>
+      const heading = document.querySelector("h1");
+      function toggle() {
+        heading.classList.toggle("hide");
+      }
+
+      function show() {
+        document.querySelector("h1").classList.remove("hide");
+      }
+
+      function hide() {
+        document.querySelector("h1").classList.add("hide");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      sum(1, 2);
+      function sum(a, b) {
+        const result = a + b;
+        console.log("Sum is:", result);
+        return result;
+      }
+
+      const sum2 = function (a, b) {
+        //Anonymous Function Expression
+        return a + b;
+      };
+      sum2(3, 4);
+
+      const sum3 = (a, b) => {
+        //Arrow Function Expression
+        return a + b;
+      };
+      sum3(5, 6);
+      const sum4 = (a, b) => a + b; //Concise body syntax
+      sum4(7, 8);
+      console.log("Sum4 is:", sum2(3, 4));
+
+      const squares = () => ({
+        name: "Rajesh",
+        age: 20,
+      });
+      console.log(squares());
+
+      const obj1 = {
+        //Object with Method
+        name: "Rajesh",
+        age: 20,
+        printName: () => {
+          //this doesn't work as expected in arrow function
+          console.log("Name is:", this.name);
+        },
+      };
+      obj1.printName();
+
+      let fact = 1;
+      const factorial = (n) => {
+        if (n < 0) return "Invalid Input!";
+        for (let i = 1; i <= n; i++) {
+          fact *= i;
+        }
+        return fact;
+      };
+      console.log(factorial(100));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <button onclick="let num =5; console.log(num)">Click Me</button>
+    <script>
+      let num1 = 10;
+      console.log(num1);
+      var num2 = 20.555;
+      console.log(num2);
+      var name = "Rajesh";
+      console.log(name);
+      var age = null;
+      console.log(age);
+
+      var sym1 = Symbol("symbol1");
+      var sym2 = Symbol("symbol2");
+      console.log(sym1 == sym2);
+
+      var person = {
+        name: "Rajesh",
+        age: 20,
+        isStudent: true,
+      };
+      console.log(person);
+      console.log(person.name);
+
+      var arr = [1, 2, undefined, "Rajesh", null];
+      console.table(arr);
+
+      function greet() {
+        console.log("Hello World from function!");
+      }
+      greet();
+      greet.fnname = "Greeting function";
+      console.log(greet.fnname);
+
+      function Employee(name, age, position) {
+        this.name = name;
+        this.age = age;
+        this.position = position;
+      }
+      var emp1 = new Employee("Rajesh", 20, "Student");
+      console.log(emp1);
+      console.table(emp1);
+
+      //Statement, Expression, Keyword
+      let y;
+      let x = 5;
+      //try....catch
+      let loading = false;
+      try {
+        loading = true;
+        //request to server
+        hello();
+      } catch (error) {
+        console.log(error);
+      } finally {
+        loading = false;
+      }
+
+      let nums = [10, 20, 30, 40, 50];
+      let [first, second, ...rest] = nums;
+      console.log(first, second, rest);
+
+      let employee = {
+        fname: "Rajesh",
+        age: 20,
+        address: "Kirtipur",
+      };
+
+      let { fname, address } = employee;
+      console.log(fname, address);
+
+      var num5 = 10;
+      let num6 = 20;
+      const num7 = 30;
+
+      var gods = ["ram", "krishna", "shiva"];
+      var weapons = ["bow", "sudarshan", "trishul"];
+
+      for (let item of gods) {
+        console.log(item);
+        for (let item of weapons) {
+          //console.log(item);
+        }
+        console.log(item);
+      }
+
+      const number = [1, 2, 3];
+      number[1] = 20;
+      console.log(number);
+
+      const peerson = {
+        name: "arjun",
+        age: 50,
+      };
+      peerson.age = 60;
+      console.log(peerson);
+
+      let no1 = 2;
+      let no2 = 3;
+      let no3 = 2;
+      let no4 = "2";
+      console.log(no1 == no2);
+      console.log(no1 == no3);
+      console.log(no1 == no4);
+      console.log(no1 === no4);
+      console.log(typeof no1);
+      console.log(typeof no4);
+    </script>
+
+    <script src="script.js"></script>
+    <noscript>
+      <p>Please enable JS to view this content.</p>
+    </noscript>
+  </body>
+</html>

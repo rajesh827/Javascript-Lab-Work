@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta
+        name="viewport"
+        content="width = device-width, initial-scale = 1.0"
+      />
+      <title>Form validation</title>
+    </head>
+    <body>
+      <form action="" name="MyForm" id="MyForm" onsubmit="handleSubmit(event)">
+        <label for="name">Enter your name:</label><br />
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Steve Harrington"
+          
+        /><br />
+
+        <label for="email">Enter your mail id:</label><br />
+        <input
+          type="text"
+          id="email"
+          name="email"
+          placeholder="steve@hgt.com"
+          
+        /><br />
+        <hr />
+
+        <label for="password">Enter the password:</label><br />
+        <input type="password" id="password" name="password"  />
+        <br />
+
+        <label for="confirmPassword">Confirm the password:</label><br />
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+        
+        />
+        <hr />
+
+        <label for="gender">Select the gender:</label><br />
+        <input type="radio" id="male" name="gender" value="Male" />
+        <label for="male">Male</label><br />
+        <input type="radio" id="female" name="gender" value="Female" />
+        <label for="female">Female</label>
+        <hr />
+
+        <label for="appointment">Appointment Date & Time: </label>
+        <input
+        type="datetime-local"
+        id="appointment"
+        name="appointment"
+      />
+      <hr>
+      <label for="resume">Upload Resume (PDF / Image only): </label>
+      <input
+        type="file"
+        id="resume"
+        name="resume"
+        />
+      <hr>
+
+        <label for="games">Games you like: </label><br />
+        <input type="checkbox" id="football" name="games" value="Football" />
+        <label for="football">Football</label><br />
+        <input type="checkbox" id="basketball" name="games" value="Basketball" />
+        <label for="basketball">Basketball</label><br />
+        <input type="checkbox" id="cricket" name="games" value="cricket" />
+        <label for="cricket">Cricket</label><br />
+        <input type="checkbox" id="others" name="games" value="Others" />
+        <label for="others">Others</label>
+        <hr />
+
+        <label for="cars">Select the car: </label><br />
+        <select id="cars" name="cars" size="1">
+          <option value="">-- Select --</option>
+          <option value="audi">Audi</option>
+          <option value="lamborgini">Lamborghini</option>
+          <option value="mercedes">Mercedes</option>
+          <option value="porsche">Porsche</option>
+        </select>
+        <hr />
+
+        <label for="about">Write about yourself:</label>
+        <br />
+        <textarea name="message" rows="5" cols="50"> </textarea>
+        
+        <hr />
+
+        <button type="reset" value="Reset">Reset</button>
+        <button type="submit" value="Submit">Submit</button>
+      </form>
+
+      <script>
+        function handleSubmit(event) {
+          event.preventDefault();
+          //   alert("submit clicked");
+        
+
+        const form = document.getElementById("MyForm");
+        const formData = new FormData(form);
+
+        const name = formData.get("name");
+        const email = formData.get("email");
+        const password = formData.get("password");
+        const confirmPassword = formData.get("confirmPassword");
+        const gender = formData.get("gender");
+        const appointment = formData.get("appointment");
+        const resume = formData.get("resume");
+        const games = formData.getAll("games");
+        const about = formData.get("about");
+
+        // alert(name);
+
+        if (!name || !email || !password  || !confirmPassword || !gender || !games.length || !appointment || !resume) {
+          alert("All fields are required");
+          return;
+        }
+
+        const now = new Date();
+        const selectedDate = new Date(appointment);
+        if (selectedDate < now) {
+          alert("Appointment date & time cannot be in the past");
+          return;
+        }
+
+         if(!email.includes("@")) {
+            alert("Invalid email");
+            return;
+        }
+
+        if (password.length < 6) {
+          alert("Password must be at least 6 characters");
+          return;
+        }
+
+        if(password != confirmPassword) {
+            alert("Password didn't match!");
+            return;
+        }
+
+        const allowedTypes = ["application/pdf", "image/jpeg", "image/png"];
+        if (!allowedTypes.includes(resume.type)) {
+           alert("Unsupported file format");
+           return;
+        }
+
+        const maxSize = 2 * 1024 * 1024; // 2 MB in bytes
+        if (resume.size > maxSize) {
+          alert("File size should be less than 2MB");
+          return;
+        }
+
+
+        alert(`Thank you, ${name}! Your form has been submitted.`);
+        alert("Form submitted successfully!");
+    }
+      </script>
+    </body>
+  </html>
+</DOCTYPE>

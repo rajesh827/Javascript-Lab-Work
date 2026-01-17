@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button onclick="handleClick()">Click ME</button>
+    <button id="'btn1">Click Here</button>
+    <input type="text" />
+    <script>
+      function handleClick() {
+        alert("button clicked");
+      }
+
+      //   const btn2 = document.querySelector("#btn1");
+      //   btn2.addEventListener("click", () => {
+      //     alert("btn2 clicked");
+      //   });
+
+      const ip = document.querySelector("input");
+      ip.addEventListener("focus", () => console.log("Focused"));
+      ip.addEventListener("blur", () => console.log("Input unfocused"));
+      ip.addEventListener("keypress", (event) => {
+        console.log("key pressed", event.key, event.type);
+      });
+    </script>
+  </body>
+</html>

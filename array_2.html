@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const myarr = [
+        1,
+        "apple",
+        true,
+        null,
+        undefined,
+        { name: "Rajesh" },
+        [10, 20, 30],
+      ];
+
+      console.log(myarr);
+      console.log("Length of array:", myarr.length);
+      myarr.pop();
+      console.log("After pop:", myarr);
+      myarr.push("new item");
+      console.log("After push:", myarr);
+      myarr.shift();
+      console.log("After shift:", myarr);
+      myarr.splice(2, 1); //remove 1 item at index 2
+      console.log("After splice:", myarr);
+      myarr.splice(2, 0, "inserted item"); //insert item at index 2
+      console.log("After splice insert:", myarr);
+
+      const numbers = [5, 3, 8, 1, 2];
+      console.log("Original numbers:", numbers);
+
+      numbers.forEach(function (n, i) {
+        console.log(`Index:${i}' - Value:${n}`);
+      });
+
+      const stringNums = numbers.map(function (n, i) {
+        return `Index ${i}: - Value ${n}`;
+      });
+      console.log("String Numbers:", stringNums);
+
+      for (let index in numbers) {
+        //for...in loop
+        console.log(numbers[index]); // prints the element at that index
+      }
+
+      for (let value of numbers) {
+        //for...of loop
+        console.log(value); // prints the value directly
+      }
+
+      const person = {
+        name: "Rajesh",
+        age: 20,
+        isStudent: true,
+      };
+
+      for (let index in person) {
+        console.log(person[index]);
+      }
+
+      console.log(person["name"]);
+
+      const array = [10, 2, 3, 4, 5, 6, 7, 8, 9, 1];
+      let smallest = array[0];
+      let largest = array[0];
+      for (let n of array) {
+        if (n < smallest) {
+          smallest = n;
+        }
+        if (n > largest) {
+          largest = n;
+        }
+      }
+      console.log("Smallest:", smallest);
+      console.log("Largest:", largest);
+    </script>
+  </body>
+</html>

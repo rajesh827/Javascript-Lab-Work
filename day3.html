@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Class</title>
+  </head>
+  <body>
+    <script>
+      class Vehicle {
+        #id; //private field
+        name; //public field
+        _engine; //protected
+        constructor(name, engine) {
+          this.#id = Math.random();
+          this.name = name;
+          this._engine = engine;
+        }
+        start() {
+          console.log(`Vehicle with name ${this.name} started`);
+        }
+      }
+
+      class Car extends Vehicle {
+        constructor(name, engine) {
+          super(name, engine);
+          this.doors = 4;
+        }
+
+        start() {
+          super.start();
+          console.log(
+            `Car with name ${this.name} and ${this.doors} doors started`
+          );
+        }
+      }
+
+      const v1 = new Car("Porsche", "V6");
+      v1.start();
+      const c1 = new Vehicle("Tarzan", "V8");
+      c1.start();
+
+      const car = new Object({
+        //way to create object
+        name: "BMW",
+        engine: "V6",
+        doors: 2,
+      });
+      console.log(car);
+
+      //Built-in-objects String object
+      let str = "     hello world!";
+      let str2 = new String("Hello world!");
+      let str3 = String("hello, world!");
+      console.log(str);
+      console.log(str2);
+      console.log(str3);
+
+      console.log(str.length);
+      console.log(str.toUpperCase());
+      console.log(str.toLowerCase());
+      console.log(str.indexOf("world"));
+      console.log(str2.toLocaleLowerCase());
+      console.log(str.indexOf("o"));
+      console.log(str.slice(6, 12));
+      console.log(str.slice(6, -1));
+      console.log(str.substring(6, -1));
+      console.log(str.split(" "));
+      console.log(str.trim());
+      console.log(str.trim().length);
+      console.log(str.startsWith("hello", 5));
+      console.log(str.endsWith("world", 5));
+      console.log(str.includes("hell"));
+      console.log(str2.replace("world", "JavaScript"));
+
+      console.log("Kirtipur".concat(",", " Kathmandu"));
+      const toll = "Nagaun";
+      const city = "Kirtipur";
+      console.log(`I am going to visit ${toll} in ${city} `);
+      console.log(toll.concat(",", city));
+
+      const num = "2";
+      console.log(num.padStart(4, "0"));
+      console.log("Rajesh".padEnd(10, "!"));
+    </script>
+  </body>
+</html>

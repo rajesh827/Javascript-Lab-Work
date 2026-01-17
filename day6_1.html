@@ -1,0 +1,27 @@
+<html>
+  <head>
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Project 1</h1>
+    <button onclick="showMessage()">Show Message</button><br /><br />
+    <button onclick="confirmFromUser()">Confirm Delete</button><br /><br />
+    <button onclick="inputName()">Input Name</button>
+
+    <script>
+      function showMessage() {
+        alert("This is your message");
+      }
+
+      function confirmFromUser() {
+        let isConfirmed = confirm("Are your Sure to delete?");
+        isConfirmed ? alert("Deleted") : alert("Cancelled");
+      }
+
+      function inputName() {
+        let name = prompt("Enter your name");
+        name ? alert(`Your name is ${name}`) : alert("Empty");
+      }
+    </script>
+  </body>
+</html>

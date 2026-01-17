@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const num0 = [124, 225, 326, 427, 528];
+      const num1 = [1, 22, 33, 44, 55]; //reference to array in memory
+      const num2 = num1; //reference copy
+      num2[2] = 100;
+      console.log(num1[2], num2[2]);
+
+      const num3 = [...num1]; //copying array
+      num3[2] = 200;
+      console.log(num1[2], num3[2]);
+
+      const num4 = [1001, ...num0, 20, 30, ...num1, 9999]; //merging arrays
+      console.log(num4);
+
+      const person1 = {
+        //object
+        name: "Rajesh",
+        age: 19,
+      };
+
+      const person2 = person1; //reference copy
+      const address = {
+        city: "Lalitpur",
+        postalCode: 44700,
+      };
+      console.log(person1.age, person2.age);
+
+      const person3 = { ...person1, age: 25, ...address }; //object copying
+      //person3.age = 25;
+      console.log(person3);
+
+      console.log(person1.age, person3.age);
+
+      function sum() {
+        let total = 0;
+        for (let n of arguments) {
+          total += n;
+        }
+        return total;
+      }
+
+      const input = [5, 10, 16, 20];
+      console.log(sum(...input));
+
+      const str = "hello";
+      const chars = [...str];
+      console.log(chars);
+
+      const sum2 = (...nums) => nums.reduce((sum, n) => sum + n, 0);
+      console.log(sum2(1, 2, 3));
+    </script>
+  </body>
+</html>
