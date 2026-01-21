@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Promise</title>
+  </head>
+  <body>
+    <script>
+      function fetchData(dataIdentifier) {
+        return new Promise((resolve, reject) => {
+          setTimeout(() => {
+            const error = Math.random() < 0.3;
+            if (error) {
+              reject(`Error fetching ${dataIdentifier}`);
+            } else {
+              resolve(`data of ${dataIdentifier}`);
+            }
+          }, 4000);
+        });
+      }
+
+      // You dont have to create p1 and p2 variables
+      //   console.log("fetching user....");
+      //   fetchData("user").then((res) => {
+      //     console.log(res);
+      //     console.log("fetching posts by user....");
+      //     fetchData("post").then((res) => {
+      //       console.log(res);
+      //       console.log("fetching comments of post....");
+      //       fetchData("comment").then((res) => {
+      //         console.log(res);
+      //       });
+      //     });
+      //   });
+
+      //   Promise Chaining: Solution to callback hell
+      fetchData("user")
+        .then((res) => {
+          console.log(res);
+          return fetchData("post");
+        })
+        .then((res) => {
+          console.log(res);
+          return fetchData("comment");
+        })
+        .then((res) => {
+          console.log(res);
+          console.log("success");
+        })
+        .then((likes) => console.log(likes))
+        .catch((err) => console.log(err))
+        .finally(() => console.log("cleanup work"));
+
+      fetch("https://jsonplaceholder.typicode.com/todos/1")
+        .then((response) => response.json())
+        .then((json) => console.log(json));
+    </script>
+  </body>
+</html>

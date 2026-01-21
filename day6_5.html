@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Callback</title>
+    <title>Callback Hell</title>
   </head>
   <body></body>
   <script>
@@ -12,18 +12,38 @@
     //   console.log("when");
     // }, 100);
     // console.log("end");
-    function fetchData(dataIdentifier, getNextData) {
+    function fetchData(dataIdentifier, callback) {
+      console.log(`Fetching ${dataIdentifier}...`);
+
       setTimeout(() => {
-        console.log("data of ", dataIdentifier);
-        if (getNextData) {
-          getNextData();
+        const error = Math.random() < 0.3;
+
+        if (error) {
+          callback(`Error fetching ${dataIdentifier}`, null);
+          return;
         }
+
+        callback(null, `Data of ${dataIdentifier}`);
       }, 2000);
     }
 
-    fetchData("user", () => {
-      fetchData("post", () => {
-        fetchData("comment");
+    fetchData("user", (err, data) => {
+      if (err) return console.error(err);
+      console.log(data);
+
+      fetchData("post", (err, data) => {
+        if (err) return console.error(err);
+        console.log(data);
+
+        fetchData("comment", (err, data) => {
+          if (err) return console.error(err);
+          console.log(data);
+
+          fetchData("likes", (err, data) => {
+            if (err) return console.error(err);
+            console.log(data);
+          });
+        });
       });
     });
   </script>

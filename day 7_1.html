@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      localStorage.setItem("username", "rey");
+      const username = localStorage.getItem("username");
+      console.log(username);
+      //   localStorage.removeItem("username");
+
+      const person = {
+        name: "rajesh",
+        age: 19,
+      };
+
+      localStorage.setItem("user", JSON.stringify(person));
+
+      const stringPersonDetails = localStorage.getItem("user");
+
+      const parsedPerson = JSON.parse(stringPersonDetails);
+      console.log(parsedPerson, parsedPerson.name);
+    </script>
+  </body>
+</html>

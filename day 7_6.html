@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cookies</title>
+  </head>
+  <body>
+    <script type="module">
+      await cookieStore.set({
+        name: "username",
+        value: "Rajesh",
+        path: "/",
+        expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days
+      });
+
+      // Get cookie
+      const cookie = await cookieStore.get("username");
+      console.log(cookie?.value);
+
+      const data = await cookieStore.get("username");
+      //   alert(data.value);
+
+      await cookieStore.set({
+        name: "theme",
+        value: "dark",
+        path: "/",
+      });
+      console.log(document.cookie);
+
+      // Delete cookie
+      //   await cookieStore.delete("username");
+    </script>
+  </body>
+</html>
